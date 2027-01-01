@@ -4,530 +4,327 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Biricik Prensesime 🤍</title>
-
+<title>Sana Özel 🤍</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Georgia, serif;
-  color: white;
-  text-align: center;
-  background: radial-gradient(circle at top,#34343d,transparent 55%),
-              linear-gradient(135deg,#08080d,#171720,#08080d);
-  overflow-x: hidden;
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; padding:20px;
+  display:flex; justify-content:center; align-items:center;
+  font-family:Arial,sans-serif; color:white; text-align:center;
+  background:linear-gradient(135deg,#170d27,#43234d,#171126);
+  overflow-x:hidden;
 }
-
-.screen {
-  min-height: 100vh;
-  width: 100%;
-  padding: 22px;
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  animation: appear .6s ease;
+.card{
+  width:100%;max-width:520px;padding:28px 20px;
+  border:1px solid #ffffff30;border-radius:25px;
+  background:#ffffff12;backdrop-filter:blur(10px);
+  box-shadow:0 10px 40px #0005;
 }
-
-#welcome { display: flex; }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+h1{font-size:27px}
+p{line-height:1.7}
+button{
+  border:0;border-radius:15px;padding:14px 18px;
+  margin:7px;font-size:16px;font-weight:bold;
+  color:#38203e;background:#fff;cursor:pointer;
+  max-width:100%;
 }
-
-h1 { font-size: clamp(27px,6vw,40px); }
-h2 { font-size: 25px; }
-
-p {
-  font-size: 19px;
-  line-height: 1.8;
-  max-width: 650px;
+button:active{transform:scale(.96)}
+.answer{display:block;width:100%;background:#ffffffed}
+.hidden{display:none}
+#gameArea{
+  position:relative;width:100%;height:300px;
+  background:#ffffff18;border:2px dashed #ffffff70;
+  border-radius:20px;overflow:hidden;margin:18px auto;
+  touch-action:manipulation;
 }
-
-.card {
-  width: 100%;
-  max-width: 580px;
-  padding: 28px 20px;
-  border: 1px solid #ffffff35;
-  border-radius: 25px;
-  background: #ffffff0c;
-  box-shadow: 0 10px 40px #0008;
-  backdrop-filter: blur(12px);
+#runner{
+  position:absolute;left:40%;top:40%;
+  font-size:43px;padding:8px;background:transparent;
+  margin:0;transition:left .12s,top .12s;
+  user-select:none;-webkit-user-select:none;
 }
-
-button {
-  display: block;
-  width: 100%;
-  max-width: 390px;
-  margin: 10px auto;
-  padding: 15px 20px;
-  border: 1px solid #ffffff99;
-  border-radius: 30px;
-  background: #f8f8f8;
-  color: #171717;
-  font-size: 16px;
-  font-family: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
+#runner:active{transform:scale(.9)}
+#gameMessage{font-weight:bold;min-height:28px}
+.heart{
+  position:fixed;bottom:-30px;opacity:.6;
+  animation:float 7s linear infinite;pointer-events:none;
 }
-
-button:active { transform: scale(.97); }
-
-.small { font-size: 14px; color: #d4d4dc; }
-
-#answers, #courtAnswers {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.heart {
-  position: fixed;
-  bottom: -30px;
-  z-index: -1;
-  color: white;
-  animation: float 8s linear forwards;
-  pointer-events: none;
-}
-
-@keyframes float {
-  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
-}
-
-/* OYUN */
-#game {
-  touch-action: pan-y;
-}
-
-#game .card {
-  overflow: hidden;
-}
-
-.game-board {
-  width: 100%;
-  max-width: 430px;
-  margin: 20px auto;
-}
-
-.drop-zone {
-  min-height: 125px;
-  border: 2px dashed #ffffff99;
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  background: #ffffff0b;
-  font-size: 18px;
-  touch-action: none;
-}
-
-.items {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 20px 0;
-}
-
-.draggable {
-  width: 85px;
-  height: 85px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: 1px solid #ffffff55;
-  border-radius: 18px;
-  background: #ffffff18;
-  font-size: 38px;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-}
-
-.draggable.selected {
-  outline: 3px solid white;
-  transform: scale(1.08);
-}
-
-#gameFeedback {
-  min-height: 55px;
-  font-size: 17px;
-}
-
-#letter p { font-size: 19px; }
-
-#secret {
-  display: none;
-  margin-top: 20px;
-  padding: 20px;
-  border: 1px solid #ffffff55;
-  border-radius: 20px;
+@keyframes float{
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
 </style>
 </head>
-
 <body>
+
+<div class="card">
+
+  <section id="start">
+    <h1>Hazırsan başlayalım aşkım 🤍</h1>
+    <p>Sana küçük bir sürprizim var...</p>
+    <button onclick="startExperience()">Sürprizi Aç 🤍</button>
+  </section>
+
+  <section id="questionSection" class="hidden">
+    <p id="questionNumber"></p>
+    <h1 id="questionTitle"></h1>
+    <div id="answers"></div>
+    <p id="answerResponse"></p>
+    <button id="nextQuestion" class="hidden" onclick="nextQuestion()">Devam et 🤍</button>
+  </section>
+
+  <section id="gameIntro" class="hidden">
+    <h1>Şimdi sıra oyunda! 😂</h1>
+    <p>Bak bakalım beni yakalayabilecek misin?</p>
+    <p>5 kere dokunman yeterli. Ama dikkat et, çok hızlı kaçacağım! 🏃‍♂️</p>
+    <button onclick="startGame()">OYUNA BAŞLA 😂</button>
+  </section>
+
+  <section id="gameScreen" class="hidden">
+    <h1>YAKALA BENİ! 😂</h1>
+    <p>10 saniyen var! 5 kere dokunmalısın.</p>
+    <h2>Kalan süre: <span id="timer">10</span></h2>
+    <p>Yakaladığın: <span id="score">0</span> / 5</p>
+    <div id="gameArea">
+      <button id="runner" aria-label="Beni yakala">🏃‍♂️</button>
+    </div>
+    <p id="gameMessage">Hadi bakalım, yakalayabilirsen! 😈</p>
+  </section>
+
+  <section id="gameEnd" class="hidden">
+    <h1>YAKALANDIMMM! 😂🤍</h1>
+    <p>Kaçamadım prenses, sonunda beni yakaladın!</p>
+    <button onclick="showLetterIntro()">Devam et 🤍</button>
+  </section>
+
+  <section id="letterIntro" class="hidden">
+    <h1>Daha bitmedi hanımefendi! 😂🤍</h1>
+    <p>Sana söylemek istediğim birkaç şey daha var...</p>
+    <button onclick="showLetter()">Devam et 🤍</button>
+  </section>
+
+  <section id="letter" class="hidden">
+    <h1>Biricik aşkıma... 🤍</h1>
+    <p>
+      Bazen sana karşı hissettiklerimi anlatacak kelime bulamıyorum.
+      Hayatıma girdiğin günden beri her şey daha güzel, daha anlamlı
+      ve daha özel.
+    </p>
+    <p>
+      Gülüşünle mutlu olduğum, sesinle huzur bulduğum, varlığınla
+      kendimi dünyanın en şanslı insanı gibi hissettiğim birisin.
+    </p>
+    <p>
+      Belki her zaman mükemmel olamayız ama ben her gün yeniden
+      seni seçmek istiyorum. Seninle gülmek, seninle büyümek ve
+      geleceğe seninle bakmak istiyorum. İyi ki benimlesin,
+      seni çok seviyorum. 🤍
+    </p>
+    <h2>14 . 02 . 2027</h2>
+    <button onclick="showSecret()">Son bir şey daha... 🤍</button>
+  </section>
+
+  <section id="secret" class="hidden">
+    <h1>Kalbimin tek sahibi sensin. 🤍</h1>
+    <p>
+      Ne olursa olsun, hangi yollardan geçersek geçelim,
+      ben senin elini bırakmak istemiyorum.
+      İyi ki sen, iyi ki biz.
+    </p>
+    <h1>SENİ ÇOK SEVİYORUM 🤍</h1>
+  </section>
+
+</div>
 
 <audio id="music" loop>
   <source src="ille-de-sen.mp3" type="audio/mpeg">
 </audio>
 
-<!-- BAŞLANGIÇ -->
-<section id="welcome" class="screen">
-  <div class="card">
-    <h1>Hazırsan başlayalım aşkım 🤍</h1>
-    <p>Sana özel bir şeyler hazırladım...</p>
-    <button onclick="start()">Sürprizi Aç 🤍</button>
-    <p class="small">Küçük bir yolculuğa hazır mısın prensesim?</p>
-  </div>
-</section>
-
-<!-- DÖRT SORU -->
-<section id="quiz" class="screen">
-  <div class="card">
-    <h1>Biraz seni tanıyalım prenses 🤍</h1>
-    <p id="question"></p>
-    <div id="answers"></div>
-    <p id="feedback"></p>
-    <p id="progress" class="small"></p>
-  </div>
-</section>
-
-<!-- OYUN TANITIMI -->
-<section id="courtIntro" class="screen">
-  <div class="card">
-    <h1>⚖️ Küçük bir oyunumuz var prenses!</h1>
-    <p>Aşk Mahkemesi açılıyor! 😂</p>
-    <p>Sevgilinin kalbini kurtarmaya hazır mısın?</p>
-    <button onclick="startGame()">Mahkemeye Gir 🤍</button>
-  </div>
-</section>
-
-<!-- TELEFONDA OYNANAN OYUN -->
-<section id="game" class="screen">
-  <div class="card">
-    <h1>⚖️ AŞK MAHKEMESİ</h1>
-    <p id="gameTitle">Kalp Hırsızı Yakalandı! 😂</p>
-    <p id="gameInstruction">
-      Kalbi bul ve mahkeme alanına sürükle!
-    </p>
-
-    <div class="game-board">
-      <div class="drop-zone" id="dropZone">
-        🤍 KURTARMA ALANI 🤍
-      </div>
-
-      <div class="items" id="items"></div>
-    </div>
-
-    <p id="gameFeedback">Hadi prenses, kalbini kurtar! 😂</p>
-    <p id="gameProgress" class="small">Bölüm 1 / 3</p>
-    <button id="gameNext" style="display:none" onclick="nextGame()">Devam Et 🤍</button>
-  </div>
-</section>
-
-<!-- DAHA BİTMEDİ -->
-<section id="notOver" class="screen">
-  <div class="card">
-    <h1>Daha bitmedi hanımefendi! 😂🤍</h1>
-    <p>Hemen bitti sanma, sana söyleyeceklerim var...</p>
-    <p>Asıl güzel kısma geldik prensesim. 🥹</p>
-    <button onclick="showLetter()">Devam Et Aşkım 🤍</button>
-  </div>
-</section>
-
-<!-- ROMANTİK YAZI -->
-<section id="letter" class="screen">
-  <div class="card">
-    <h1>İyi ki varsın aşkım 🤍</h1>
-
-    <p>
-      Bazen sana karşı hissettiklerimi anlatacak kelime bulamıyorum.
-      Hayatıma girdiğin günden beri her şey daha güzel,
-      daha anlamlı ve daha özel.
-    </p>
-
-    <p>
-      Gülüşünle mutlu olduğum, sesinle huzur bulduğum,
-      varlığınla kendimi dünyanın en şanslı insanı gibi
-      hissettiğim birisin.
-    </p>
-
-    <p>
-      Belki her zaman mükemmel olamayız ama ben her gün
-      yeniden seni seçmek istiyorum. Seninle gülmek,
-      seninle büyümek ve geleceğe seninle bakmak istiyorum.
-      İyi ki benimlesin, seni çok seviyorum. 🤍
-    </p>
-
-    <h2>14 . 02 . 2027</h2>
-    <button onclick="showSecret()">Son Bir Sürpriz Var 🤍</button>
-  </div>
-</section>
-
-<!-- SON SÜRPRİZ -->
-<section id="final" class="screen">
-  <div class="card">
-    <h1>Biricik prensesime 🤍</h1>
-    <p>Ve şimdi son sürprizin...</p>
-    <button onclick="revealSecret()">Gizli Notunu Aç 🥹</button>
-
-    <div id="secret">
-      <h2>Kalbimin tek sahibi sensin. 🤍</h2>
-      <p>
-        Ne olursa olsun, hangi yollardan geçersek geçelim,
-        ben senin elini bırakmak istemiyorum.
-        İyi ki sen, iyi ki biz.
-      </p>
-      <h1>SENİ ÇOK SEVİYORUM 🤍</h1>
-    </div>
-  </div>
-</section>
-
 <script>
 const questions = [
   {
-    q: "Benimle ilk konuştuğunda içinden ne geçirmiştin?",
-    a: [
-      "Çok tatlı biriymiş 🥹",
-      "Acaba sevgilim olur mu? 🤭",
-      "Bu çocuk başıma bela olacak 😂",
-      "İlk görüşte hoşlanmıştım 🤍"
-    ],
-    good: "İlk günden kalbinde yer etmişim demek! 🥹",
-    bad: "Hmmm, ilk düşünceni bir daha hatırla bakalım 😂"
+    title:"Benimle ilk konuştuğunda içinden ne geçirmiştin?",
+    answers:[
+      ["Çok tatlı biriymiş 🥹","Demek ki daha ilk konuşmamızda kalbine dokunmuşum. İyi ki konuşmuşuz aşkım! 🤍"],
+      ["Acaba sevgilim olur mu? 🤭","Vay be, daha ilk günden gelecek planları başlamış! 😂🤍"],
+      ["Bu çocuk başıma bela olacak 😂","Haklıymışsın, ama umarım en sevdiğin belan olmuşumdur! 😂"],
+      ["İlk görüşte hoşlanmıştım 🤍","O zaman kalplerimiz birbirini erkenden bulmuş. 🥹"]
+    ]
   },
   {
-    q: "Benimle geçirdiğin en güzel an hangisiydi?",
-    a: [
-      "İlk konuştuğumuz an 🥹",
-      "İlk buluşmamız",
-      "Birlikte güldüğümüz anlar",
-      "Seninle olduğum her an 🤍"
-    ],
-    good: "Her anımız benim için de çok özel. 🤍",
-    bad: "Benimle daha çok güzel anı biriktirmeliyiz! 🥹"
+    title:"Benimle geçirdiğin en güzel an hangisiydi?",
+    answers:[
+      ["İlk konuştuğumuz an 🥹","O ilk konuşma olmasaydı belki de bugün biz olmazdık. İyi ki o gün konuşmuşuz. 🤍"],
+      ["İlk buluşmamız","Benim de unutmak istemediğim anlardan biri. Bir yenisini ne zaman yapıyoruz? 🤭"],
+      ["Birlikte güldüğümüz anlar","Seninle en saçma şeye bile gülmek dünyanın en güzel şeyi. 😂"],
+      ["Seninle olduğum her an 🤍","Bu cevap kalbimi eritti. Benim için de seninle geçen her an çok özel. 🥹"]
+    ]
   },
   {
-    q: "Benimle bir adaya düşsen ilk ne yapardın?",
-    a: [
-      "Önce yemek arardım 😂",
-      "Seni korumaya çalışırdım 🦸‍♂️",
-      "Beni buraya kim attı diye ağlardım 😭",
-      "Seninle balayına çevirmeye çalışırdım 🤣"
-    ],
-    good: "Adayı bile romantik hale getirdik! 😂🤍",
-    bad: "Aşkım, bir daha düşün bakalım! 😂"
+    title:"Benimle bir adaya düşsen ilk ne yapardın?",
+    answers:[
+      ["Önce yemek arardım 😂","Önceliklerin belli oldu, aç kalmayalım da aşk sonra! 😂"],
+      ["Seni korumaya çalışırdım 🦸‍♂️","Benim kahramanım! Ama merak etme, ben de seni korurum. 🤍"],
+      ["Beni buraya kim attı diye ağlardım 😭","Beraber ağlarız artık, sonra da bir yolunu buluruz. 😂"],
+      ["Seninle balayına çevirmeye çalışırdım 🤣","İşte benim hayalim! Issız ada bile seninle güzel. 🤍"]
+    ]
   },
   {
-    q: "Gelecekte benimle ilgili en çok neyi hayal ediyorsun?",
-    a: [
-      "Birlikte aynı evde yaşamayı",
-      "Birlikte gezmeyi ve dünyayı keşfetmeyi",
-      "Bir ömür el ele olmayı",
-      "Hepsini, çünkü seninle olsun istiyorum 🥹"
-    ],
-    good: "Benim de en güzel hayalim sensin. 🤍",
-    bad: "Umarım geleceğimizde bol bol güzel şey vardır. 🥹"
+    title:"Gelecekte benimle ilgili en çok neyi hayal ediyorsun?",
+    answers:[
+      ["Birlikte aynı evde yaşamayı","Aynı evde, aynı sofrada, her gün yan yana... Ne güzel olurdu. 🤍"],
+      ["Birlikte gezmeyi ve dünyayı keşfetmeyi","Sen yanımda ol, dünyanın her yeri bana güzel. 🌍"],
+      ["Bir ömür el ele olmayı","Benim de en büyük dileğim bu. Elini hiç bırakmamak. 🤍"],
+      ["Hepsini, çünkü seninle olsun istiyorum 🥹","Ben de hepsini seninle istiyorum. İyi ki varsın aşkım. 🥹🤍"]
+    ]
   }
 ];
 
-let qIndex = 0;
-let gameIndex = 0;
-let selected = null;
-let roundDone = false;
+let currentQuestion=0;
+let score=0;
+let timeLeft=10;
+let gameEnded=false;
+let moveInterval=null;
+let timerInterval=null;
 
-const rounds = [
-  {
-    title: "Kalp Hırsızı Yakalandı! 😂",
-    instruction: "Kalbi bul ve kurtarma alanına sürükle!",
-    items: ["🍕","🤍","🍟","😂"],
-    target: "🤍",
-    success: "KALBİMİ BULDUN! Zaten o hep sendeydi. 🥹🤍",
-    fail: "O değil prenses! Kalbimi bulmalısın 😂"
-  },
-  {
-    title: "Sevgilinin Acil İhtiyaçları! 🚨",
-    instruction: "Sevgilinin en çok ihtiyacı olan şeyi kurtar!",
-    items: ["📱","🍔","🤗","🧦"],
-    target: "🤗",
-    success: "Doğru! Sevgilinin en büyük ihtiyacı senin sarılman! 😂🤍",
-    fail: "Telefon değil prenses, sevgilinin sarılmaya ihtiyacı var! 🤣"
-  },
-  {
-    title: "Aşkın Son Sınavı! 🏆",
-    instruction: "Mahkemeye en önemli şeyi teslim et!",
-    items: ["💎","💰","🤍","🍫"],
-    target: "🤍",
-    success: "MAHKEME SONUCU: AŞK KAZANDI! 🤍😂",
-    fail: "Para, çikolata değil... Kalbini seçmeliydin! 🥹"
-  }
-];
-
-function show(id) {
-  document.querySelectorAll(".screen").forEach(s => {
-    s.style.display = "none";
-  });
-  document.getElementById(id).style.display = "flex";
+function hideAll(){
+  document.querySelectorAll(".card section").forEach(s=>s.classList.add("hidden"));
 }
 
-function start() {
-  document.getElementById("music").play().catch(() => {});
-  qIndex = 0;
-  show("quiz");
+function startExperience(){
+  document.getElementById("music").play().catch(()=>{});
+  hideAll();
+  document.getElementById("questionSection").classList.remove("hidden");
   showQuestion();
 }
 
-function showQuestion() {
-  const q = questions[qIndex];
-  document.getElementById("question").textContent = q.q;
-  document.getElementById("feedback").textContent = "";
-  document.getElementById("progress").textContent =
-    `Soru ${qIndex + 1} / 4`;
+function showQuestion(){
+  const q=questions[currentQuestion];
+  document.getElementById("questionNumber").textContent=
+    (currentQuestion+1)+" / "+questions.length;
+  document.getElementById("questionTitle").textContent=q.title;
+  document.getElementById("answerResponse").textContent="";
+  document.getElementById("nextQuestion").classList.add("hidden");
 
-  const area = document.getElementById("answers");
-  area.innerHTML = "";
+  const area=document.getElementById("answers");
+  area.innerHTML="";
 
-  q.a.forEach(answer => {
-    const btn = document.createElement("button");
-    btn.textContent = answer;
-    btn.onclick = () => {
-      area.innerHTML = "";
-      document.getElementById("feedback").textContent = q.good;
-
-      const next = document.createElement("button");
-      next.textContent = qIndex === 3
-        ? "Küçük Oyunumuza Geç 🤍"
-        : "Sonraki Soru 🤍";
-
-      next.onclick = () => {
-        qIndex++;
-        if (qIndex < questions.length) {
-          showQuestion();
-        } else {
-          show("courtIntro");
-        }
-      };
-      area.appendChild(next);
+  q.answers.forEach(answer=>{
+    const btn=document.createElement("button");
+    btn.className="answer";
+    btn.textContent=answer[0];
+    btn.onclick=()=>{
+      area.querySelectorAll("button").forEach(b=>b.disabled=true);
+      document.getElementById("answerResponse").textContent=answer[1];
+      document.getElementById("nextQuestion").classList.remove("hidden");
     };
     area.appendChild(btn);
   });
 }
 
-function startGame() {
-  gameIndex = 0;
-  show("game");
-  loadRound();
-}
-
-function loadRound() {
-  const round = rounds[gameIndex];
-  roundDone = false;
-  selected = null;
-
-  document.getElementById("gameTitle").textContent = round.title;
-  document.getElementById("gameInstruction").textContent = round.instruction;
-  document.getElementById("gameFeedback").textContent = "Hadi prenses, seçimini yap! 😂";
-  document.getElementById("gameProgress").textContent =
-    `Bölüm ${gameIndex + 1} / 3`;
-  document.getElementById("gameNext").style.display = "none";
-
-  const items = document.getElementById("items");
-  items.innerHTML = "";
-
-  const shuffled = [...round.items].sort(() => Math.random() - 0.5);
-
-  shuffled.forEach((emoji, index) => {
-    const item = document.createElement("div");
-    item.className = "draggable";
-    item.textContent = emoji;
-    item.setAttribute("role", "button");
-    item.setAttribute("aria-label", "Seç " + emoji);
-
-    item.addEventListener("pointerdown", e => {
-      e.preventDefault();
-      if (roundDone) return;
-      selected = emoji;
-      document.querySelectorAll(".draggable").forEach(el =>
-        el.classList.remove("selected")
-      );
-      item.classList.add("selected");
-    });
-
-    item.addEventListener("click", () => {
-      if (!roundDone) chooseItem(emoji);
-    });
-
-    items.appendChild(item);
-  });
-
-  const zone = document.getElementById("dropZone");
-  zone.textContent = "🤍 KURTARMA ALANI 🤍";
-
-  zone.onclick = () => {
-    if (selected) chooseItem(selected);
-    else document.getElementById("gameFeedback").textContent =
-      "Önce bir nesne seç prenses! 😂";
-  };
-
-  zone.ondragover = e => e.preventDefault();
-  zone.ondrop = e => {
-    e.preventDefault();
-    if (selected) chooseItem(selected);
-  };
-}
-
-function chooseItem(emoji) {
-  if (roundDone) return;
-
-  const round = rounds[gameIndex];
-  const feedback = document.getElementById("gameFeedback");
-
-  if (emoji === round.target) {
-    roundDone = true;
-    document.getElementById("dropZone").textContent = emoji + " KURTARILDI!";
-    feedback.textContent = round.success;
-    document.getElementById("gameNext").style.display = "block";
-    document.getElementById("gameNext").textContent =
-      gameIndex === 2 ? "Mahkeme Kararını Gör 🤍" : "Sonraki Bölüm 😂";
-  } else {
-    feedback.textContent = round.fail;
+function nextQuestion(){
+  currentQuestion++;
+  if(currentQuestion<questions.length){
+    showQuestion();
+  }else{
+    hideAll();
+    document.getElementById("gameIntro").classList.remove("hidden");
   }
 }
 
-function nextGame() {
-  gameIndex++;
-  if (gameIndex < rounds.length) {
-    loadRound();
-  } else {
-    show("notOver");
+function startGame(){
+  hideAll();
+  document.getElementById("gameScreen").classList.remove("hidden");
+  score=0;
+  timeLeft=10;
+  gameEnded=false;
+  document.getElementById("score").textContent=score;
+  document.getElementById("timer").textContent=timeLeft;
+  document.getElementById("gameMessage").textContent="Hadi bakalım, yakalayabilirsen! 😈";
+  moveRunner();
+
+  clearInterval(moveInterval);
+  clearInterval(timerInterval);
+
+  moveInterval=setInterval(moveRunner,350);
+
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    document.getElementById("timer").textContent=timeLeft;
+
+    if(timeLeft<=0){
+      finishGame("Süre doldu, pes ediyorum! YAKALANDIM! 😂🤍");
+    }
+  },1000);
+}
+
+function moveRunner(){
+  if(gameEnded)return;
+  const area=document.getElementById("gameArea");
+  const runner=document.getElementById("runner");
+  const maxX=Math.max(0,area.clientWidth-runner.offsetWidth);
+  const maxY=Math.max(0,area.clientHeight-runner.offsetHeight);
+  runner.style.left=Math.floor(Math.random()*maxX)+"px";
+  runner.style.top=Math.floor(Math.random()*maxY)+"px";
+}
+
+document.getElementById("runner").addEventListener("click",()=>{
+  if(gameEnded)return;
+  score++;
+  document.getElementById("score").textContent=score;
+
+  if(score>=5){
+    finishGame("TAMAM TAMAM! YAKALANDIM! 😂🤍");
+  }else{
+    document.getElementById("gameMessage").textContent=
+      "Ayy! "+score+" kere yakaladın, ama hâlâ kaçıyorum! 😂";
+    moveRunner();
   }
+});
+
+function finishGame(message){
+  if(gameEnded)return;
+  gameEnded=true;
+  clearInterval(moveInterval);
+  clearInterval(timerInterval);
+
+  const runner=document.getElementById("runner");
+  runner.style.left="40%";
+  runner.style.top="40%";
+
+  document.getElementById("gameMessage").textContent=message;
+
+  setTimeout(()=>{
+    hideAll();
+    document.getElementById("gameEnd").classList.remove("hidden");
+  },900);
 }
 
-function showLetter() { show("letter"); }
-function showSecret() { show("final"); }
-
-function revealSecret() {
-  document.getElementById("secret").style.display = "block";
+function showLetterIntro(){
+  hideAll();
+  document.getElementById("letterIntro").classList.remove("hidden");
 }
 
-function createHeart() {
-  const h = document.createElement("div");
-  h.className = "heart";
-  h.textContent = "🤍";
-  h.style.left = Math.random() * 100 + "vw";
-  h.style.fontSize = (15 + Math.random() * 18) + "px";
-  h.style.animationDuration = (5 + Math.random() * 5) + "s";
-  document.body.appendChild(h);
-  setTimeout(() => h.remove(), 10000);
+function showLetter(){
+  hideAll();
+  document.getElementById("letter").classList.remove("hidden");
 }
 
-setInterval(createHeart, 650);
+function showSecret(){
+  hideAll();
+  document.getElementById("secret").classList.remove("hidden");
+}
+
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.textContent="🤍";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*20)+"px";
+  heart.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),10000);
+}
+setInterval(createHeart,700);
 </script>
 
 </body>
