@@ -5,238 +5,104 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aşkımmm 🤍</title>
-
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- min-height:100vh;
- background:radial-gradient(circle at top,#55515d,#211e29 55%,#09090e);
- color:white;
- font-family:Georgia,serif;
- text-align:center;
- display:flex;
- justify-content:center;
- align-items:center;
- overflow-x:hidden;
- padding:25px 12px;
+ margin:0;min-height:100vh;padding:25px 15px;
+ background:radial-gradient(circle at top,#77717e,#282530 55%,#09090e);
+ color:white;font-family:Georgia,serif;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;overflow-x:hidden;
 }
-
-.card{
- max-width:650px;
- width:100%;
- padding:28px 20px;
- position:relative;
- z-index:2;
- animation:fade 2s;
-}
-
-h1{
- color:white;
- font-size:clamp(30px,7vw,45px);
- text-shadow:0 0 20px #fff;
-}
-
-p{
- color:#eeeeF3;
- font-size:18px;
- line-height:1.9;
-}
-
+.card{max-width:680px;width:100%;position:relative;z-index:2;padding:25px}
+h1{font-size:clamp(30px,7vw,44px);text-shadow:0 0 20px #fff}
+h2{color:#fff}
+p{font-size:18px;line-height:1.9;color:#f0edf3}
 button{
- background:#fff;
- color:#292631;
- border:0;
- border-radius:35px;
- padding:16px 27px;
- font-size:17px;
- cursor:pointer;
- box-shadow:0 0 25px #ffffff80;
- margin-top:15px;
+ background:#fff;color:#292631;border:0;border-radius:35px;
+ padding:16px 28px;font-size:17px;cursor:pointer;
+ box-shadow:0 0 25px #ffffff70;margin-top:15px;
 }
-
-button:active{transform:scale(.95)}
-
+#welcome{display:block}
 #main{display:none}
-
-#surprise{
- display:none;
- margin-top:35px;
- padding:24px 16px;
- border:1px solid #ffffff80;
- border-radius:22px;
- background:#ffffff12;
- animation:fade 2s;
-}
-
-.heart{
- position:fixed;
- bottom:-40px;
- animation:rise 9s linear infinite;
- opacity:.8;
- pointer-events:none;
- z-index:1;
-}
-
-@keyframes rise{
- to{
- transform:translateY(-115vh) rotate(360deg);
- opacity:0;
- }
-}
-
-@keyframes fade{
- from{opacity:0;transform:translateY(20px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-.date{
- letter-spacing:4px;
- color:#ddd;
-}
+#surprise{display:none;margin-top:35px;padding:25px;
+ border:1px solid #ffffff80;border-radius:22px;
+ background:#ffffff12;animation:fade 2s}
+.heart{position:fixed;bottom:-40px;animation:rise 9s linear infinite;z-index:1;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.date{letter-spacing:4px;color:#ddd}
 </style>
 </head>
-
 <body>
 
 <div class="card" id="welcome">
-
 <div style="font-size:75px">🤍</div>
-
 <h1>Aşkımmm...</h1>
-
-<p>
-Senin için kalbimden gelen<br>
-küçücük bir sürpriz hazırladım.<br>
-Hazır mısın?
-</p>
-
+<p>Senin için kalbimden gelen küçücük bir sürpriz hazırladım.<br>Hazır mısın?</p>
 <button onclick="start()">Sürprizi Aç 🤍</button>
-
 </div>
 
-
 <div class="card" id="main">
+<div style="font-size:65px">🤍</div>
 
-<div style="font-size:75px">🤍</div>
-
-<h1>Sevgililer Günümüz Kutlu Olsun Aşkımmm...</h1>
+<h1>Sevgililer Günümüz Kutlu Olsun Aşkımmm</h1>
 
 <p>
-Hayatıma kattığın bütün güzellikler için
-sana teşekkür ederim.<br><br>
+Hayatıma girdiğin günden beri hiçbir şey eskisi gibi değil. Seninle öğrendim bir insanın sadece varlığıyla bile nasıl mutlu edebileceğini. Bazen bir gülüşün bütün günümü güzelleştiriyor, bazen sesin bütün yorgunluğumu alıyor. Belki sana her zaman hissettiklerimi anlatamıyorum ama bilmeni istiyorum ki benim için dünyadaki en özel insan sensin. İyi ki yollarımız kesişmiş, iyi ki kalbim seni bulmuş.
+</p>
 
-Sen benim en güzel tesadüfüm,
-en özel hikâyem ve her gün yeniden
-sevmekten vazgeçmeyeceğim insansın.<br><br>
-
-Gülüşün hiç solmasın,
-gözlerin hep mutlulukla parlasın.<br><br>
-
-Belki sana dünyanın bütün güzelliklerini
-veremem ama kalbimin en güzel yerini
-sonsuza kadar sana ayırabilirim.<br><br>
-
-İyi ki hayatımdasın,
-iyi ki kalbim seni seçmiş.<br><br>
-
-<strong>Seni çok seviyorum aşkımmm.</strong><br>
-Nice 14 Şubatlarımıza,
-el ele, kalp kalbe...
+<p>
+Gelecekte neler yaşayacağımızı bilmiyorum ama bildiğim bir şey var: Ben bütün güzel yarınlarımda seni istiyorum. Birlikte gülelim, birlikte hayaller kuralım, zor günleri birlikte aşalım. Zaman geçsin, yıllar değişsin ama sana baktığımda hissettiğim o güzel şey hiç değişmesin. Sen benim en güzel tesadüfüm, en kıymetli hikâyem ve hiç bitmesini istemediğim en güzel hayalimsin. Seni çok seviyorum aşkımmm. 🤍
 </p>
 
 <h2>🤍 Sonsuza kadar sen ve ben 🤍</h2>
-
 <p class="date">14 . 02 . 2027</p>
 
+<div style="margin-top:45px">
+<div style="font-size:50px">💌</div>
+<h2>Sana Küçük Bir Sürprizim Var...</h2>
+<p>Buraya kadar geldiysen sana bir şey daha söylemek istiyorum.</p>
 
-<button id="surpriseButton" onclick="openSurprise()">
-Sana Bir Sürprizim Var 🤍
-</button>
-
+<button id="surpriseButton" onclick="openSurprise()">Gizli Notunu Aç 🤍</button>
 
 <div id="surprise">
-
-<div style="font-size:60px">💌</div>
-
 <h2>Benim Güzel Aşkımmm 🤍</h2>
-
 <p>
-Belki her zaman yanında olamayabilirim
-ama bilmeni isterim ki kalbimin en güzel
-köşesinde hep sen varsın.<br><br>
-
-Bir dilek hakkım olsa yine seni dilerdim.<br>
-Bir hikâyem olsa yine seninle yazardım.<br>
-Bir ömrüm olsa yine seninle yaşamak isterdim.<br><br>
-
-Sen benim en güzel iyi ki'msin.<br>
-Seni kelimelerin anlatabileceğinden
-çok daha fazla seviyorum.
+Belki bu site küçücük bir şey ama içine sana olan sevgimin kocaman bir parçasını sakladım.<br><br>
+Bir ömürlük dileğim sensin. İyi ki varsın, iyi ki benimlesin.<br><br>
+Bir ömrüm olsa yine seninle yaşamak isterdim. Bir hikâyem olsa yine seninle yazardım.<br><br>
+İyi ki sen... İyi ki biz... 🤍
 </p>
-
-<h2>İyi ki sen... 🤍</h2>
-
-<p>
-Sonsuza kadar sen ve ben...
-</p>
-
+<h2>Seni çok seviyorum. 🤍</h2>
 </div>
-
 </div>
-
+</div>
 
 <audio id="music" loop>
 <source src="nefesim-nefesine.mp3" type="audio/mpeg">
 </audio>
 
-
 <script>
-
 function start(){
-
  document.getElementById("welcome").style.display="none";
-
  document.getElementById("main").style.display="block";
-
- const music=document.getElementById("music");
-
- music.play().catch(()=>{
-   alert("Müziği başlatmak için tekrar dokunabilirsin 🤍");
- });
-
+ document.getElementById("music").play().catch(()=>{});
 }
-
 function openSurprise(){
-
  document.getElementById("surpriseButton").style.display="none";
-
  document.getElementById("surprise").style.display="block";
-
- document.getElementById("surprise").scrollIntoView({
-  behavior:"smooth",
-  block:"center"
- });
-
+ document.getElementById("surprise").scrollIntoView({behavior:"smooth",block:"center"});
 }
-
 for(let i=0;i<35;i++){
-
  let h=document.createElement("div");
-
  h.className="heart";
  h.textContent="🤍";
-
  h.style.left=Math.random()*100+"%";
  h.style.animationDelay=Math.random()*9+"s";
  h.style.fontSize=(18+Math.random()*25)+"px";
-
  document.body.appendChild(h);
-
 }
-
 </script>
-
 </body>
 </html>
