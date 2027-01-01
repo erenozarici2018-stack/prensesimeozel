@@ -15,21 +15,20 @@ body {
   font-family: Georgia, serif;
   color: white;
   text-align: center;
-  background:
-    radial-gradient(circle at top, #34343d, transparent 55%),
-    linear-gradient(135deg,#08080d,#171720,#08080d);
+  background: radial-gradient(circle at top,#34343d,transparent 55%),
+              linear-gradient(135deg,#08080d,#171720,#08080d);
   overflow-x: hidden;
 }
 
 .screen {
   min-height: 100vh;
   width: 100%;
-  padding: 25px;
+  padding: 22px;
   display: none;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  animation: appear .7s ease;
+  animation: appear .6s ease;
 }
 
 #welcome { display: flex; }
@@ -39,11 +38,7 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-h1 {
-  font-size: clamp(27px, 6vw, 40px);
-  text-shadow: 0 0 20px #ffffff66;
-}
-
+h1 { font-size: clamp(27px,6vw,40px); }
 h2 { font-size: 25px; }
 
 p {
@@ -55,7 +50,7 @@ p {
 .card {
   width: 100%;
   max-width: 580px;
-  padding: 30px 22px;
+  padding: 28px 20px;
   border: 1px solid #ffffff35;
   border-radius: 25px;
   background: #ffffff0c;
@@ -76,19 +71,18 @@ button {
   font-size: 16px;
   font-family: inherit;
   cursor: pointer;
-  transition: .25s;
-}
-
-button:hover {
-  transform: scale(1.04);
-  box-shadow: 0 0 20px #ffffff55;
+  touch-action: manipulation;
 }
 
 button:active { transform: scale(.97); }
 
-.small {
-  font-size: 14px;
-  color: #d4d4dc;
+.small { font-size: 14px; color: #d4d4dc; }
+
+#answers, #courtAnswers {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .heart {
@@ -101,17 +95,68 @@ button:active { transform: scale(.97); }
 }
 
 @keyframes float {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
 }
 
-#answers, #courtAnswers {
+/* OYUN */
+#game {
+  touch-action: pan-y;
+}
+
+#game .card {
+  overflow: hidden;
+}
+
+.game-board {
   width: 100%;
+  max-width: 430px;
+  margin: 20px auto;
+}
+
+.drop-zone {
+  min-height: 125px;
+  border: 2px dashed #ffffff99;
+  border-radius: 20px;
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: #ffffff0b;
+  font-size: 18px;
+  touch-action: none;
+}
+
+.items {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.draggable {
+  width: 85px;
+  height: 85px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #ffffff55;
+  border-radius: 18px;
+  background: #ffffff18;
+  font-size: 38px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.draggable.selected {
+  outline: 3px solid white;
+  transform: scale(1.08);
+}
+
+#gameFeedback {
+  min-height: 55px;
+  font-size: 17px;
 }
 
 #letter p { font-size: 19px; }
@@ -132,7 +177,7 @@ button:active { transform: scale(.97); }
   <source src="ille-de-sen.mp3" type="audio/mpeg">
 </audio>
 
-<!-- 1. BAŞLANGIÇ -->
+<!-- BAŞLANGIÇ -->
 <section id="welcome" class="screen">
   <div class="card">
     <h1>Hazırsan başlayalım aşkım 🤍</h1>
@@ -142,7 +187,7 @@ button:active { transform: scale(.97); }
   </div>
 </section>
 
-<!-- 2. DÖRT SORU -->
+<!-- DÖRT SORU -->
 <section id="quiz" class="screen">
   <div class="card">
     <h1>Biraz seni tanıyalım prenses 🤍</h1>
@@ -153,27 +198,40 @@ button:active { transform: scale(.97); }
   </div>
 </section>
 
-<!-- 3. AŞK MAHKEMESİ -->
+<!-- OYUN TANITIMI -->
 <section id="courtIntro" class="screen">
   <div class="card">
     <h1>⚖️ Küçük bir oyunumuz var prenses!</h1>
     <p>Aşk Mahkemesi açılıyor! 😂</p>
-    <p>Şimdi bazı suçlamalarımız var. Bakalım kararın ne olacak?</p>
-    <button onclick="startCourt()">Mahkemeyi Başlat 🤍</button>
+    <p>Sevgilinin kalbini kurtarmaya hazır mısın?</p>
+    <button onclick="startGame()">Mahkemeye Gir 🤍</button>
   </div>
 </section>
 
-<section id="court" class="screen">
+<!-- TELEFONDA OYNANAN OYUN -->
+<section id="game" class="screen">
   <div class="card">
     <h1>⚖️ AŞK MAHKEMESİ</h1>
-    <p id="courtQuestion"></p>
-    <div id="courtAnswers"></div>
-    <p id="courtFeedback"></p>
-    <p id="courtProgress" class="small"></p>
+    <p id="gameTitle">Kalp Hırsızı Yakalandı! 😂</p>
+    <p id="gameInstruction">
+      Kalbi bul ve mahkeme alanına sürükle!
+    </p>
+
+    <div class="game-board">
+      <div class="drop-zone" id="dropZone">
+        🤍 KURTARMA ALANI 🤍
+      </div>
+
+      <div class="items" id="items"></div>
+    </div>
+
+    <p id="gameFeedback">Hadi prenses, kalbini kurtar! 😂</p>
+    <p id="gameProgress" class="small">Bölüm 1 / 3</p>
+    <button id="gameNext" style="display:none" onclick="nextGame()">Devam Et 🤍</button>
   </div>
 </section>
 
-<!-- 4. DAHA BİTMEDİ -->
+<!-- DAHA BİTMEDİ -->
 <section id="notOver" class="screen">
   <div class="card">
     <h1>Daha bitmedi hanımefendi! 😂🤍</h1>
@@ -183,7 +241,7 @@ button:active { transform: scale(.97); }
   </div>
 </section>
 
-<!-- 5. ROMANTİK YAZI -->
+<!-- ROMANTİK YAZI -->
 <section id="letter" class="screen">
   <div class="card">
     <h1>İyi ki varsın aşkım 🤍</h1>
@@ -212,7 +270,7 @@ button:active { transform: scale(.97); }
   </div>
 </section>
 
-<!-- 6. SON SÜRPRİZ -->
+<!-- SON SÜRPRİZ -->
 <section id="final" class="screen">
   <div class="card">
     <h1>Biricik prensesime 🤍</h1>
@@ -279,26 +337,37 @@ const questions = [
   }
 ];
 
-const courtQuestions = [
+let qIndex = 0;
+let gameIndex = 0;
+let selected = null;
+let roundDone = false;
+
+const rounds = [
   {
-    q: "Hanımefendi, sevgilinizin kalbini çalmakla suçlanıyorsunuz. Suçunuzu kabul ediyor musunuz? 😂",
-    a: ["Sonuna kadar kabul ediyorum 🤍", "Ben zaten onun kalbiyim 😎", "Beraat istiyorum 😂"],
-    f: "Mahkeme kararını verdi: Kalpte ömür boyu kalmaya mahkûm! 🤍"
+    title: "Kalp Hırsızı Yakalandı! 😂",
+    instruction: "Kalbi bul ve kurtarma alanına sürükle!",
+    items: ["🍕","🤍","🍟","😂"],
+    target: "🤍",
+    success: "KALBİMİ BULDUN! Zaten o hep sendeydi. 🥹🤍",
+    fail: "O değil prenses! Kalbimi bulmalısın 😂"
   },
   {
-    q: "Sevgilinizi gereğinden fazla özlemekle suçlanıyorsunuz. Savunmanız nedir? 🥹",
-    a: ["Özlemek suçsa suçluyum", "O da beni özlesin diye yaptım 😂", "Özlemeden duramıyorum 🤍"],
-    f: "Suç sabit! Özlem cezası: Bol bol sarılmak! 😂"
+    title: "Sevgilinin Acil İhtiyaçları! 🚨",
+    instruction: "Sevgilinin en çok ihtiyacı olan şeyi kurtar!",
+    items: ["📱","🍔","🤗","🧦"],
+    target: "🤗",
+    success: "Doğru! Sevgilinin en büyük ihtiyacı senin sarılman! 😂🤍",
+    fail: "Telefon değil prenses, sevgilinin sarılmaya ihtiyacı var! 🤣"
   },
   {
-    q: "Sevgilinizin aklını sürekli meşgul etmekle suçlanıyorsunuz. Ne diyorsunuz? 🤭",
-    a: ["Aklı bende kalsın istiyorum", "Benim suçum değil, çok seviyor 😂", "Biraz daha meşgul edebilirim 🤍"],
-    f: "Karar: Aklından hiç çıkmamaya devam edeceksiniz! 🤣"
+    title: "Aşkın Son Sınavı! 🏆",
+    instruction: "Mahkemeye en önemli şeyi teslim et!",
+    items: ["💎","💰","🤍","🍫"],
+    target: "🤍",
+    success: "MAHKEME SONUCU: AŞK KAZANDI! 🤍😂",
+    fail: "Para, çikolata değil... Kalbini seçmeliydin! 🥹"
   }
 ];
-
-let qIndex = 0;
-let cIndex = 0;
 
 function show(id) {
   document.querySelectorAll(".screen").forEach(s => {
@@ -327,67 +396,21 @@ function showQuestion() {
   q.a.forEach(answer => {
     const btn = document.createElement("button");
     btn.textContent = answer;
-    btn.onclick = () => answerQuestion(btn, q);
-    area.appendChild(btn);
-  });
-}
-
-function answerQuestion(btn, q) {
-  const area = document.getElementById("answers");
-  area.innerHTML = "";
-  document.getElementById("feedback").textContent =
-    q.good;
-
-  const next = document.createElement("button");
-  next.textContent = qIndex === 3
-    ? "Küçük Oyunumuza Geç 🤍"
-    : "Sonraki Soru 🤍";
-
-  next.onclick = () => {
-    qIndex++;
-    if (qIndex < questions.length) {
-      showQuestion();
-    } else {
-      show("courtIntro");
-    }
-  };
-  area.appendChild(next);
-}
-
-function startCourt() {
-  cIndex = 0;
-  show("court");
-  showCourtQuestion();
-}
-
-function showCourtQuestion() {
-  const q = courtQuestions[cIndex];
-  document.getElementById("courtQuestion").textContent = q.q;
-  document.getElementById("courtFeedback").textContent = "";
-  document.getElementById("courtProgress").textContent =
-    `Mahkeme ${cIndex + 1} / 3`;
-
-  const area = document.getElementById("courtAnswers");
-  area.innerHTML = "";
-
-  q.a.forEach(answer => {
-    const btn = document.createElement("button");
-    btn.textContent = answer;
     btn.onclick = () => {
       area.innerHTML = "";
-      document.getElementById("courtFeedback").textContent = q.f;
+      document.getElementById("feedback").textContent = q.good;
 
       const next = document.createElement("button");
-      next.textContent = cIndex === 2
-        ? "Kararı Öğren 🤍"
-        : "Devam Et 😂";
+      next.textContent = qIndex === 3
+        ? "Küçük Oyunumuza Geç 🤍"
+        : "Sonraki Soru 🤍";
 
       next.onclick = () => {
-        cIndex++;
-        if (cIndex < courtQuestions.length) {
-          showCourtQuestion();
+        qIndex++;
+        if (qIndex < questions.length) {
+          showQuestion();
         } else {
-          show("notOver");
+          show("courtIntro");
         }
       };
       area.appendChild(next);
@@ -396,13 +419,98 @@ function showCourtQuestion() {
   });
 }
 
-function showLetter() {
-  show("letter");
+function startGame() {
+  gameIndex = 0;
+  show("game");
+  loadRound();
 }
 
-function showSecret() {
-  show("final");
+function loadRound() {
+  const round = rounds[gameIndex];
+  roundDone = false;
+  selected = null;
+
+  document.getElementById("gameTitle").textContent = round.title;
+  document.getElementById("gameInstruction").textContent = round.instruction;
+  document.getElementById("gameFeedback").textContent = "Hadi prenses, seçimini yap! 😂";
+  document.getElementById("gameProgress").textContent =
+    `Bölüm ${gameIndex + 1} / 3`;
+  document.getElementById("gameNext").style.display = "none";
+
+  const items = document.getElementById("items");
+  items.innerHTML = "";
+
+  const shuffled = [...round.items].sort(() => Math.random() - 0.5);
+
+  shuffled.forEach((emoji, index) => {
+    const item = document.createElement("div");
+    item.className = "draggable";
+    item.textContent = emoji;
+    item.setAttribute("role", "button");
+    item.setAttribute("aria-label", "Seç " + emoji);
+
+    item.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      if (roundDone) return;
+      selected = emoji;
+      document.querySelectorAll(".draggable").forEach(el =>
+        el.classList.remove("selected")
+      );
+      item.classList.add("selected");
+    });
+
+    item.addEventListener("click", () => {
+      if (!roundDone) chooseItem(emoji);
+    });
+
+    items.appendChild(item);
+  });
+
+  const zone = document.getElementById("dropZone");
+  zone.textContent = "🤍 KURTARMA ALANI 🤍";
+
+  zone.onclick = () => {
+    if (selected) chooseItem(selected);
+    else document.getElementById("gameFeedback").textContent =
+      "Önce bir nesne seç prenses! 😂";
+  };
+
+  zone.ondragover = e => e.preventDefault();
+  zone.ondrop = e => {
+    e.preventDefault();
+    if (selected) chooseItem(selected);
+  };
 }
+
+function chooseItem(emoji) {
+  if (roundDone) return;
+
+  const round = rounds[gameIndex];
+  const feedback = document.getElementById("gameFeedback");
+
+  if (emoji === round.target) {
+    roundDone = true;
+    document.getElementById("dropZone").textContent = emoji + " KURTARILDI!";
+    feedback.textContent = round.success;
+    document.getElementById("gameNext").style.display = "block";
+    document.getElementById("gameNext").textContent =
+      gameIndex === 2 ? "Mahkeme Kararını Gör 🤍" : "Sonraki Bölüm 😂";
+  } else {
+    feedback.textContent = round.fail;
+  }
+}
+
+function nextGame() {
+  gameIndex++;
+  if (gameIndex < rounds.length) {
+    loadRound();
+  } else {
+    show("notOver");
+  }
+}
+
+function showLetter() { show("letter"); }
+function showSecret() { show("final"); }
 
 function revealSecret() {
   document.getElementById("secret").style.display = "block";
