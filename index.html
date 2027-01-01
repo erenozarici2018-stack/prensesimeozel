@@ -4,7 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Biricik Prensesime 🤍</title>
+
+<title>Prensesime Özel 🤍</title>
+
+<meta name="description" content="Biricik prensesime özel, kalbimden gelen romantik bir Sevgililer Günü sürprizi. 🤍">
+<meta name="author" content="Prensesime Özel">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://erenozarici2018-stack.github.io/prensesimeozel/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prensesime Özel">
+<meta property="og:title" content="Prensesime Özel 🤍">
+<meta property="og:description" content="Sana özel, kalbimden gelen küçük bir sürpriz...">
+<meta property="og:url" content="https://erenozarici2018-stack.github.io/prensesimeozel/">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Prensesime Özel 🤍">
+<meta name="twitter:description" content="Sana özel, kalbimden gelen küçük bir sürpriz...">
 
 <style>
 * {
@@ -127,7 +144,7 @@ button:disabled {
     display: none !important;
 }
 
-/* Özel tarih tasarımı */
+/* ÖZEL TARİH */
 .signature {
     margin-top: 30px;
     display: flex;
@@ -170,7 +187,7 @@ button:disabled {
         0 0 11px rgba(255,255,255,.18);
 }
 
-/* Normal uçuşan kalpler */
+/* NORMAL UÇUŞAN KALPLER */
 .heart {
     position: fixed;
     bottom: -50px;
@@ -198,7 +215,7 @@ button:disabled {
     }
 }
 
-/* Gizli not kalp patlaması */
+/* GİZLİ NOT KALPLERİ */
 .secret-heart {
     position: fixed;
     z-index: 50;
@@ -543,13 +560,11 @@ function showSecret() {
 
     button.disabled = true;
 
-    // Mektup kutusunun tam ortasını bul
     const rect = letter.getBoundingClientRect();
 
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
-    // Kutudan 240 beyaz kalp fırlat
     for (let i = 0; i < 240; i++) {
 
         setTimeout(() => {
@@ -582,7 +597,6 @@ function showSecret() {
         }, i * 8);
     }
 
-    // Kalpler yayıldıktan sonra gizli notu aç
     setTimeout(() => {
 
         showScreen("secret");
