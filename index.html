@@ -3,60 +3,75 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sana Özel 🤍</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
-  margin:0;min-height:100vh;padding:20px;
-  display:flex;justify-content:center;align-items:center;
-  font-family:Arial,sans-serif;color:white;text-align:center;
-  background:
-    radial-gradient(ellipse at top,#292044 0%,transparent 55%),
-    linear-gradient(135deg,#050509,#100d1b,#08080d);
+  margin:0;
+  min-height:100vh;
+  padding:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial,sans-serif;
+  color:white;
+  text-align:center;
+  background:linear-gradient(135deg,#090909,#292929,#101010);
   overflow-x:hidden;
 }
+
 .card{
-  width:100%;max-width:520px;padding:28px 20px;
-  border:1px solid #ffffff25;border-radius:25px;
-  background:rgba(18,16,30,.88);
+  width:100%;
+  max-width:520px;
+  padding:28px 20px;
+  border:1px solid #ffffff25;
+  border-radius:25px;
+  background:rgba(35,35,35,.75);
+  backdrop-filter:blur(12px);
   box-shadow:0 10px 40px #0009;
 }
+
 h1{font-size:27px}
-p{line-height:1.7}
+p{line-height:1.8}
+
 button{
-  border:1px solid #ffffff50;border-radius:15px;
-  padding:14px 18px;margin:7px;font-size:16px;
-  font-weight:bold;color:white;background:#29223b;
-  cursor:pointer;max-width:100%;
+  border:1px solid #ffffff55;
+  border-radius:15px;
+  padding:14px 18px;
+  margin:7px;
+  font-size:16px;
+  font-weight:bold;
+  color:white;
+  background:#3a3a3a;
+  cursor:pointer;
+  max-width:100%;
 }
-button:active{transform:scale(.95)}
-button:hover{background:#403454}
-.answer{display:block;width:100%;background:#211c30}
+
+button:active{transform:scale(.96)}
+button:hover{background:#505050}
+.answer{display:block;width:100%;background:#303030}
 .hidden{display:none!important}
-#gameGrid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:12px;margin:20px auto;max-width:370px;
-}
-.hole{
-  height:85px;border-radius:50%;
-  background:radial-gradient(ellipse,#050509 35%,#30264a 40%,#171326 70%);
-  border:2px solid #66528d;
-  display:flex;align-items:center;justify-content:center;
-  font-size:39px;padding:0;margin:0;
-  touch-action:manipulation;
-}
-.hole.active{background:#38274e;border-color:#c9a7ff}
-#gameMessage{min-height:28px;font-weight:bold}
+
 .heart{
-  position:fixed;bottom:-30px;opacity:.6;
-  animation:float 7s linear infinite;pointer-events:none;
+  position:fixed;
+  bottom:-30px;
+  opacity:.6;
+  animation:float 7s linear infinite;
+  pointer-events:none;
 }
+
 @keyframes float{
-  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+  to{
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <div class="card">
@@ -75,28 +90,6 @@ button:hover{background:#403454}
   <button id="nextQuestion" class="hidden" onclick="nextQuestion()">Devam et 🤍</button>
 </section>
 
-<section id="gameIntro" class="hidden">
-  <h1>Şimdi sıra oyunda! 😂</h1>
-  <p>Bak bakalım beni yakalayabilecek misin?</p>
-  <p>15 saniyede 10 kere yakalaman gerekiyor. Hızlı ol! 😈</p>
-  <button onclick="startGame()">OYUNA BAŞLA 🤍</button>
-</section>
-
-<section id="gameScreen" class="hidden">
-  <h1>BENİ YAKALA! 😂</h1>
-  <p>Karakter çıktığında hemen dokun!</p>
-  <h2>⏱️ <span id="timer">15</span> saniye</h2>
-  <h2>🤍 <span id="score">0</span> / 10</h2>
-  <div id="gameGrid"></div>
-  <p id="gameMessage">Hadi bakalım prenses! 😈</p>
-</section>
-
-<section id="gameEnd" class="hidden">
-  <h1 id="gameEndTitle">YAKALANDIM! 😂🤍</h1>
-  <p id="gameEndText"></p>
-  <button onclick="showLetterIntro()">Devam et 🤍</button>
-</section>
-
 <section id="letterIntro" class="hidden">
   <h1>Daha bitmedi hanımefendi! 😂🤍</h1>
   <p>Sana söylemek istediğim birkaç şey daha var...</p>
@@ -105,16 +98,38 @@ button:hover{background:#403454}
 
 <section id="letter" class="hidden">
   <h1>Biricik aşkıma... 🤍</h1>
-  <p>Bazen sana karşı hissettiklerimi anlatacak kelime bulamıyorum. Hayatıma girdiğin günden beri her şey daha güzel, daha anlamlı ve daha özel.</p>
-  <p>Gülüşünle mutlu olduğum, sesinle huzur bulduğum, varlığınla kendimi dünyanın en şanslı insanı gibi hissettiğim birisin.</p>
-  <p>Belki her zaman mükemmel olamayız ama ben her gün yeniden seni seçmek istiyorum. Seninle gülmek, seninle büyümek ve geleceğe seninle bakmak istiyorum. İyi ki benimlesin, seni çok seviyorum. 🤍</p>
+
+  <p>
+    Bazen sana karşı hissettiklerimi anlatacak kelime bulamıyorum.
+    Hayatıma girdiğin günden beri her şey daha güzel, daha anlamlı
+    ve daha özel.
+  </p>
+
+  <p>
+    Gülüşünle mutlu olduğum, sesinle huzur bulduğum, varlığınla
+    kendimi dünyanın en şanslı insanı gibi hissettiğim birisin.
+  </p>
+
+  <p>
+    Belki her zaman mükemmel olamayız ama ben her gün yeniden
+    seni seçmek istiyorum. Seninle gülmek, seninle büyümek ve
+    geleceğe seninle bakmak istiyorum. İyi ki benimlesin,
+    seni çok seviyorum. 🤍
+  </p>
+
   <h2>14 . 02 . 2027</h2>
   <button onclick="showSecret()">Son bir şey daha... 🤍</button>
 </section>
 
 <section id="secret" class="hidden">
   <h1>Kalbimin tek sahibi sensin. 🤍</h1>
-  <p>Ne olursa olsun, hangi yollardan geçersek geçelim, ben senin elini bırakmak istemiyorum. İyi ki sen, iyi ki biz.</p>
+
+  <p>
+    Ne olursa olsun, hangi yollardan geçersek geçelim,
+    ben senin elini bırakmak istemiyorum.
+    İyi ki sen, iyi ki biz.
+  </p>
+
   <h1>SENİ ÇOK SEVİYORUM 🤍</h1>
 </section>
 
@@ -129,201 +144,123 @@ const questions=[
 {
  title:"Benimle ilk konuştuğunda içinden ne geçirmiştin?",
  answers:[
- ["Çok tatlı biriymiş 🥹","Demek ki daha ilk konuşmamızda kalbine dokunmuşum. İyi ki konuşmuşuz aşkım! 🤍"],
- ["Acaba sevgilim olur mu? 🤭","Vay be, daha ilk günden gelecek planları başlamış! 😂🤍"],
- ["Bu çocuk başıma bela olacak 😂","Haklıymışsın, ama umarım en sevdiğin belan olmuşumdur! 😂"],
- ["İlk görüşte hoşlanmıştım 🤍","O zaman kalplerimiz birbirini erkenden bulmuş. 🥹"]
-]},
+  ["Çok tatlı biriymiş 🥹","Demek ki daha ilk konuşmamızda kalbine dokunmuşum. İyi ki konuşmuşuz aşkım! 🤍"],
+  ["Acaba sevgilim olur mu? 🤭","Vay be, daha ilk günden gelecek planları başlamış! 😂🤍"],
+  ["Bu çocuk başıma bela olacak 😂","Haklıymışsın, ama umarım en sevdiğin belan olmuşumdur! 😂"],
+  ["İlk görüşte hoşlanmıştım 🤍","O zaman kalplerimiz birbirini erkenden bulmuş. 🥹"]
+ ]
+},
 {
  title:"Benimle geçirdiğin en güzel an hangisiydi?",
  answers:[
- ["İlk konuştuğumuz an 🥹","O ilk konuşma olmasaydı belki de bugün biz olmazdık. İyi ki o gün konuşmuşuz. 🤍"],
- ["İlk buluşmamız","Benim de unutmak istemediğim anlardan biri. Bir yenisini ne zaman yapıyoruz? 🤭"],
- ["Birlikte güldüğümüz anlar","Seninle en saçma şeye bile gülmek dünyanın en güzel şeyi. 😂"],
- ["Seninle olduğum her an 🤍","Bu cevap kalbimi eritti. Benim için de seninle geçen her an çok özel. 🥹"]
-]},
+  ["İlk konuştuğumuz an 🥹","O ilk konuşma olmasaydı belki de bugün biz olmazdık. İyi ki o gün konuşmuşuz. 🤍"],
+  ["İlk buluşmamız","Benim de unutmak istemediğim anlardan biri. Bir yenisini ne zaman yapıyoruz? 🤭"],
+  ["Birlikte güldüğümüz anlar","Seninle en saçma şeye bile gülmek dünyanın en güzel şeyi. 😂"],
+  ["Seninle olduğum her an 🤍","Bu cevap kalbimi eritti. Benim için de seninle geçen her an çok özel. 🥹"]
+ ]
+},
 {
  title:"Benimle bir adaya düşsen ilk ne yapardın?",
  answers:[
- ["Önce yemek arardım 😂","Önceliklerin belli oldu, aç kalmayalım da aşk sonra! 😂"],
- ["Seni korumaya çalışırdım 🦸‍♂️","Benim kahramanım! Ama merak etme, ben de seni korurum. 🤍"],
- ["Beni buraya kim attı diye ağlardım 😭","Beraber ağlarız artık, sonra da bir yolunu buluruz. 😂"],
- ["Seninle balayına çevirmeye çalışırdım 🤣","İşte benim hayalim! Issız ada bile seninle güzel. 🤍"]
-]},
+  ["Önce yemek arardım 😂","Önceliklerin belli oldu, aç kalmayalım da aşk sonra! 😂"],
+  ["Seni korumaya çalışırdım 🦸‍♂️","Benim kahramanım! Ama merak etme, ben de seni korurum. 🤍"],
+  ["Beni buraya kim attı diye ağlardım 😭","Beraber ağlarız artık, sonra da bir yolunu buluruz. 😂"],
+  ["Seninle balayına çevirmeye çalışırdım 🤣","İşte benim hayalim! Issız ada bile seninle güzel. 🤍"]
+ ]
+},
 {
  title:"Gelecekte benimle ilgili en çok neyi hayal ediyorsun?",
  answers:[
- ["Birlikte aynı evde yaşamayı","Aynı evde, aynı sofrada, her gün yan yana... Ne güzel olurdu. 🤍"],
- ["Birlikte gezmeyi ve dünyayı keşfetmeyi","Sen yanımda ol, dünyanın her yeri bana güzel. 🌍"],
- ["Bir ömür el ele olmayı","Benim de en büyük dileğim bu. Elini hiç bırakmamak. 🤍"],
- ["Hepsini, çünkü seninle olsun istiyorum 🥹","Ben de hepsini seninle istiyorum. İyi ki varsın aşkım. 🥹🤍"]
-]}
+  ["Birlikte aynı evde yaşamayı","Aynı evde, aynı sofrada, her gün yan yana... Ne güzel olurdu. 🤍"],
+  ["Birlikte gezmeyi ve dünyayı keşfetmeyi","Sen yanımda ol, dünyanın her yeri bana güzel. 🌍"],
+  ["Bir ömür el ele olmayı","Benim de en büyük dileğim bu. Elini hiç bırakmamak. 🤍"],
+  ["Hepsini, çünkü seninle olsun istiyorum 🥹","Ben de hepsini seninle istiyorum. İyi ki varsın aşkım. 🥹🤍"]
+ ]
+}
 ];
 
 let currentQuestion=0;
-let score=0;
-let timeLeft=15;
-let gameEnded=false;
-let activeHole=-1;
-let gameTimer=null;
-let popTimer=null;
 
 function hideAll(){
- document.querySelectorAll(".card section").forEach(s=>s.classList.add("hidden"));
+  document.querySelectorAll(".card section").forEach(section=>{
+    section.classList.add("hidden");
+  });
 }
 
 function startExperience(){
- document.getElementById("music").play().catch(()=>{});
- hideAll();
- document.getElementById("questionSection").classList.remove("hidden");
- showQuestion();
+  document.getElementById("music").play().catch(()=>{});
+  hideAll();
+  document.getElementById("questionSection").classList.remove("hidden");
+  showQuestion();
 }
 
 function showQuestion(){
- const q=questions[currentQuestion];
- document.getElementById("questionNumber").textContent=(currentQuestion+1)+" / "+questions.length;
- document.getElementById("questionTitle").textContent=q.title;
- document.getElementById("answerResponse").textContent="";
- document.getElementById("nextQuestion").classList.add("hidden");
- const area=document.getElementById("answers");
- area.innerHTML="";
- q.answers.forEach(answer=>{
-  const btn=document.createElement("button");
-  btn.className="answer";
-  btn.textContent=answer[0];
-  btn.onclick=()=>{
-   area.querySelectorAll("button").forEach(b=>b.disabled=true);
-   document.getElementById("answerResponse").textContent=answer[1];
-   document.getElementById("nextQuestion").classList.remove("hidden");
-  };
-  area.appendChild(btn);
- });
+  const q=questions[currentQuestion];
+
+  document.getElementById("questionNumber").textContent=
+    (currentQuestion+1)+" / "+questions.length;
+
+  document.getElementById("questionTitle").textContent=q.title;
+  document.getElementById("answerResponse").textContent="";
+  document.getElementById("nextQuestion").classList.add("hidden");
+
+  const area=document.getElementById("answers");
+  area.innerHTML="";
+
+  q.answers.forEach(answer=>{
+    const btn=document.createElement("button");
+    btn.className="answer";
+    btn.textContent=answer[0];
+
+    btn.onclick=()=>{
+      area.querySelectorAll("button").forEach(b=>{
+        b.disabled=true;
+        b.style.opacity=".65";
+      });
+
+      document.getElementById("answerResponse").textContent=answer[1];
+      document.getElementById("nextQuestion").classList.remove("hidden");
+    };
+
+    area.appendChild(btn);
+  });
 }
 
 function nextQuestion(){
- currentQuestion++;
- if(currentQuestion<questions.length){
-  showQuestion();
- }else{
-  hideAll();
-  document.getElementById("gameIntro").classList.remove("hidden");
- }
+  currentQuestion++;
+
+  if(currentQuestion<questions.length){
+    showQuestion();
+  }else{
+    hideAll();
+    document.getElementById("letterIntro").classList.remove("hidden");
+  }
 }
 
-function createGrid(){
- const grid=document.getElementById("gameGrid");
- grid.innerHTML="";
- for(let i=0;i<9;i++){
-  const hole=document.createElement("button");
-  hole.className="hole";
-  hole.textContent=" ";
-  hole.setAttribute("aria-label","Oyun deliği");
-  hole.addEventListener("click",()=>hitHole(i));
-  grid.appendChild(hole);
- }
-}
-
-function showCharacter(){
- if(gameEnded)return;
- const holes=document.querySelectorAll(".hole");
- holes.forEach(h=>{
-  h.textContent=" ";
-  h.classList.remove("active");
- });
- let next=Math.floor(Math.random()*9);
- if(next===activeHole)next=(next+1+Math.floor(Math.random()*8))%9;
- activeHole=next;
- holes[next].textContent="🐱";
- holes[next].classList.add("active");
-}
-
-function hitHole(index){
- if(gameEnded)return;
- if(index!==activeHole)return;
- score++;
- document.getElementById("score").textContent=score;
- document.getElementById("gameMessage").textContent=
-  ["Ayyy! 😂","Çok hızlısın! 🤍","Kaçamıyorum! 😭","Bir tane daha! 😂"][Math.floor(Math.random()*4)];
- activeHole=-1;
- document.querySelectorAll(".hole").forEach(h=>{
-  h.textContent=" ";
-  h.classList.remove("active");
- });
- if(score>=10){
-  endGame(true);
- }else{
-  showCharacter();
- }
-}
-
-function startGame(){
- hideAll();
- document.getElementById("gameScreen").classList.remove("hidden");
- score=0;
- timeLeft=15;
- gameEnded=false;
- activeHole=-1;
- document.getElementById("score").textContent=score;
- document.getElementById("timer").textContent=timeLeft;
- document.getElementById("gameMessage").textContent="Hadi bakalım prenses! 😈";
- createGrid();
- showCharacter();
-
- clearInterval(gameTimer);
- clearInterval(popTimer);
- popTimer=setInterval(showCharacter,650);
- gameTimer=setInterval(()=>{
-  timeLeft--;
-  document.getElementById("timer").textContent=timeLeft;
-  if(timeLeft<=0)endGame(false);
- },1000);
-}
-
-function endGame(won){
- if(gameEnded)return;
- gameEnded=true;
- clearInterval(gameTimer);
- clearInterval(popTimer);
- activeHole=-1;
- document.querySelectorAll(".hole").forEach(h=>{
-  h.textContent=" ";
-  h.classList.remove("active");
- });
- hideAll();
- document.getElementById("gameEnd").classList.remove("hidden");
- if(won){
-  document.getElementById("gameEndTitle").textContent="KAZANDINNN! 😂🤍";
-  document.getElementById("gameEndText").textContent="Vay be prenses! 10 kere yakaladın. Benden hızlısı yok sanıyordum! 🥹";
- }else{
-  document.getElementById("gameEndTitle").textContent="SÜRE BİTTİ! 😂🤍";
-  document.getElementById("gameEndText").textContent="Bu sefer kaçtım ama olsun, yine de benim kazananım sensin! 🤍";
- }
-}
-
-function showLetterIntro(){
- hideAll();
- document.getElementById("letterIntro").classList.remove("hidden");
-}
 function showLetter(){
- hideAll();
- document.getElementById("letter").classList.remove("hidden");
+  hideAll();
+  document.getElementById("letter").classList.remove("hidden");
 }
+
 function showSecret(){
- hideAll();
- document.getElementById("secret").classList.remove("hidden");
+  hideAll();
+  document.getElementById("secret").classList.remove("hidden");
 }
 
 function createHeart(){
- const heart=document.createElement("div");
- heart.className="heart";
- heart.textContent="🤍";
- heart.style.left=Math.random()*100+"vw";
- heart.style.fontSize=(15+Math.random()*20)+"px";
- heart.style.animationDuration=(5+Math.random()*5)+"s";
- document.body.appendChild(heart);
- setTimeout(()=>heart.remove(),10000);
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.textContent="🤍";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*20)+"px";
+  heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),10000);
 }
+
 setInterval(createHeart,700);
 </script>
+
 </body>
 </html>
