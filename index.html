@@ -4,81 +4,239 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aşkımmm ❤️</title>
+<title>Aşkımmm 🤍</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  min-height:100vh;
- background:linear-gradient(135deg,#18000b,#650d2c,#21000e);
+ background:radial-gradient(circle at top,#55515d,#211e29 55%,#09090e);
  color:white;
  font-family:Georgia,serif;
  text-align:center;
  display:flex;
- align-items:center;
  justify-content:center;
- overflow:hidden;
+ align-items:center;
+ overflow-x:hidden;
+ padding:25px 12px;
 }
-.card{padding:30px;position:relative;z-index:2}
-h1{color:#ff9cbd;font-size:42px}
-p{font-size:19px;line-height:1.8}
+
+.card{
+ max-width:650px;
+ width:100%;
+ padding:28px 20px;
+ position:relative;
+ z-index:2;
+ animation:fade 2s;
+}
+
+h1{
+ color:white;
+ font-size:clamp(30px,7vw,45px);
+ text-shadow:0 0 20px #fff;
+}
+
+p{
+ color:#eeeeF3;
+ font-size:18px;
+ line-height:1.9;
+}
+
 button{
- background:#e83270;color:white;border:0;
- border-radius:30px;padding:16px 32px;
- font-size:18px;cursor:pointer;
- box-shadow:0 0 25px #ff397b;
+ background:#fff;
+ color:#292631;
+ border:0;
+ border-radius:35px;
+ padding:16px 27px;
+ font-size:17px;
+ cursor:pointer;
+ box-shadow:0 0 25px #ffffff80;
+ margin-top:15px;
 }
-.heart{
- position:absolute;bottom:-30px;
- animation:rise 7s linear infinite;
- opacity:.8;
-}
-@keyframes rise{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
-}
+
+button:active{transform:scale(.95)}
+
 #main{display:none}
+
+#surprise{
+ display:none;
+ margin-top:35px;
+ padding:24px 16px;
+ border:1px solid #ffffff80;
+ border-radius:22px;
+ background:#ffffff12;
+ animation:fade 2s;
+}
+
+.heart{
+ position:fixed;
+ bottom:-40px;
+ animation:rise 9s linear infinite;
+ opacity:.8;
+ pointer-events:none;
+ z-index:1;
+}
+
+@keyframes rise{
+ to{
+ transform:translateY(-115vh) rotate(360deg);
+ opacity:0;
+ }
+}
+
+@keyframes fade{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.date{
+ letter-spacing:4px;
+ color:#ddd;
+}
 </style>
 </head>
+
 <body>
+
 <div class="card" id="welcome">
- <div style="font-size:65px">❤️</div>
- <h1>Aşkımmm...</h1>
- <p>Senin için küçücük bir sürprizim var.<br>
- Hazır mısın?</p>
- <button onclick="start()">Sürprizi Aç ❤️</button>
+
+<div style="font-size:75px">🤍</div>
+
+<h1>Aşkımmm...</h1>
+
+<p>
+Senin için kalbimden gelen<br>
+küçücük bir sürpriz hazırladım.<br>
+Hazır mısın?
+</p>
+
+<button onclick="start()">Sürprizi Aç 🤍</button>
+
 </div>
+
 
 <div class="card" id="main">
- <div style="font-size:65px">💗</div>
- <h1>İyi ki varsın aşkımmm</h1>
- <p>
- Hayatıma girdiğin günden beri<br>
- her şey daha güzel.<br><br>
- İyi ki sen, iyi ki biz...<br>
- Seni çok seviyorum. ❤️
- </p>
- <h2>14 Şubat 2027 💌</h2>
+
+<div style="font-size:75px">🤍</div>
+
+<h1>Sevgililer Günümüz Kutlu Olsun Aşkımmm...</h1>
+
+<p>
+Hayatıma kattığın bütün güzellikler için
+sana teşekkür ederim.<br><br>
+
+Sen benim en güzel tesadüfüm,
+en özel hikâyem ve her gün yeniden
+sevmekten vazgeçmeyeceğim insansın.<br><br>
+
+Gülüşün hiç solmasın,
+gözlerin hep mutlulukla parlasın.<br><br>
+
+Belki sana dünyanın bütün güzelliklerini
+veremem ama kalbimin en güzel yerini
+sonsuza kadar sana ayırabilirim.<br><br>
+
+İyi ki hayatımdasın,
+iyi ki kalbim seni seçmiş.<br><br>
+
+<strong>Seni çok seviyorum aşkımmm.</strong><br>
+Nice 14 Şubatlarımıza,
+el ele, kalp kalbe...
+</p>
+
+<h2>🤍 Sonsuza kadar sen ve ben 🤍</h2>
+
+<p class="date">14 . 02 . 2027</p>
+
+
+<button id="surpriseButton" onclick="openSurprise()">
+Sana Bir Sürprizim Var 🤍
+</button>
+
+
+<div id="surprise">
+
+<div style="font-size:60px">💌</div>
+
+<h2>Benim Güzel Aşkımmm 🤍</h2>
+
+<p>
+Belki her zaman yanında olamayabilirim
+ama bilmeni isterim ki kalbimin en güzel
+köşesinde hep sen varsın.<br><br>
+
+Bir dilek hakkım olsa yine seni dilerdim.<br>
+Bir hikâyem olsa yine seninle yazardım.<br>
+Bir ömrüm olsa yine seninle yaşamak isterdim.<br><br>
+
+Sen benim en güzel iyi ki'msin.<br>
+Seni kelimelerin anlatabileceğinden
+çok daha fazla seviyorum.
+</p>
+
+<h2>İyi ki sen... 🤍</h2>
+
+<p>
+Sonsuza kadar sen ve ben...
+</p>
+
 </div>
 
+</div>
+
+
 <audio id="music" loop>
- <source src="nefesim-nefesine.mp3" type="audio/mpeg">
+<source src="nefesim-nefesine.mp3" type="audio/mpeg">
 </audio>
 
+
 <script>
+
 function start(){
+
  document.getElementById("welcome").style.display="none";
+
  document.getElementById("main").style.display="block";
- document.getElementById("music").play().catch(()=>{});
+
+ const music=document.getElementById("music");
+
+ music.play().catch(()=>{
+   alert("Müziği başlatmak için tekrar dokunabilirsin 🤍");
+ });
+
 }
-for(let i=0;i<25;i++){
+
+function openSurprise(){
+
+ document.getElementById("surpriseButton").style.display="none";
+
+ document.getElementById("surprise").style.display="block";
+
+ document.getElementById("surprise").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+
+}
+
+for(let i=0;i<35;i++){
+
  let h=document.createElement("div");
+
  h.className="heart";
- h.textContent="❤️";
+ h.textContent="🤍";
+
  h.style.left=Math.random()*100+"%";
- h.style.animationDelay=Math.random()*7+"s";
- h.style.fontSize=(15+Math.random()*25)+"px";
+ h.style.animationDelay=Math.random()*9+"s";
+ h.style.fontSize=(18+Math.random()*25)+"px";
+
  document.body.appendChild(h);
+
 }
+
 </script>
+
 </body>
 </html>
