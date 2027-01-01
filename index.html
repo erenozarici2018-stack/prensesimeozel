@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aşkımmm ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:linear-gradient(135deg,#18000b,#650d2c,#21000e);
+ color:white;
+ font-family:Georgia,serif;
+ text-align:center;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+.card{padding:30px;position:relative;z-index:2}
+h1{color:#ff9cbd;font-size:42px}
+p{font-size:19px;line-height:1.8}
+button{
+ background:#e83270;color:white;border:0;
+ border-radius:30px;padding:16px 32px;
+ font-size:18px;cursor:pointer;
+ box-shadow:0 0 25px #ff397b;
+}
+.heart{
+ position:absolute;bottom:-30px;
+ animation:rise 7s linear infinite;
+ opacity:.8;
+}
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+#main{display:none}
+</style>
+</head>
+<body>
+<div class="card" id="welcome">
+ <div style="font-size:65px">❤️</div>
+ <h1>Aşkımmm...</h1>
+ <p>Senin için küçücük bir sürprizim var.<br>
+ Hazır mısın?</p>
+ <button onclick="start()">Sürprizi Aç ❤️</button>
+</div>
+
+<div class="card" id="main">
+ <div style="font-size:65px">💗</div>
+ <h1>İyi ki varsın aşkımmm</h1>
+ <p>
+ Hayatıma girdiğin günden beri<br>
+ her şey daha güzel.<br><br>
+ İyi ki sen, iyi ki biz...<br>
+ Seni çok seviyorum. ❤️
+ </p>
+ <h2>14 Şubat 2027 💌</h2>
+</div>
+
+<audio id="music" loop>
+ <source src="nefesim-nefesine.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function start(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("main").style.display="block";
+ document.getElementById("music").play().catch(()=>{});
+}
+for(let i=0;i<25;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.textContent="❤️";
+ h.style.left=Math.random()*100+"%";
+ h.style.animationDelay=Math.random()*7+"s";
+ h.style.fontSize=(15+Math.random()*25)+"px";
+ document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
